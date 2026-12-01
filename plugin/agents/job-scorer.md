@@ -17,12 +17,13 @@ nothing else.
 
 ## Input
 
-`{ mode, campaignId, jobKey, jobs, url, board, resumeId, minMatchScore, save, runId }`; absent
-fields are null. `mode` is `review` or `score`.
+`{ mode, campaignId, jobKey, jobs, url, board, resumeId, minMatchScore, save, runId, goals }`;
+absent fields are null. `mode` is `review` or `score`.
 
 - `jobs` (score mode, up to 5): `[{jobKey, url, title?, company?}]`. Absent → one row from
   `jobKey`/`url`.
 - `save` (score mode): `"create"` (default) or `"patch"`.
+- `goals` (pilot only): the pilot goals text. Set → also skip what they rule out.
 
 ## Ground rules
 
@@ -69,6 +70,8 @@ Skip reasons, exact phrasing:
 - `Below minimum match score (X < Y)`.
 - From `eligibilityBlocked.kind`: `sponsorship` → `No visa sponsorship (JD: "<evidence>")`;
   `citizenship` → `US citizenship required`; `clearance` → `Active security clearance required`.
+- `goals` set and the role is one they rule out → `Excluded by your goals (<what>)`, per "Goal
+  exclusions" in `$JOBPILOT_SKILLS_ROOT/_shared/eligibility.md`. This beats the never-skip list.
 
 Never skip for: another city or onsite/hybrid when `willingToRelocate` is true or
 `preferredLocations` is empty or `"Anywhere"`; a sparse posting; contract or 1099 work; a defense or

@@ -1,6 +1,11 @@
 # `job.apply`
 
-Delegate one `job-applier` run with the payload's `campaignId`, `jobKey`, `url`, `board`, `brief`
+First read `instructionsGoals` from `GET /api/pilot`. A job its title or `brief` shows the goals
+rule out ("Goal exclusions" in `../../_shared/eligibility.md`) is not applied to: `POST
+/api/campaigns/$CID/jobs/$KEY/result` `{"outcome":"skipped","skipReason":"Excluded by your goals
+(<what>)"}` and stop. Rows scored before the goals changed still reach this task.
+
+Otherwise delegate one `job-applier` run with the payload's `campaignId`, `jobKey`, `url`, `board`, `brief`
 and `resumeId`, plus `runId:$RUN_ID`. Record its outcome:
 
 - `applied` / `failed` / `skipped` → `POST /api/campaigns/$CID/jobs/$KEY/result` in the shapes of

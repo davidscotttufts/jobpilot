@@ -3,6 +3,9 @@
 `payload.jobs` holds 1-3 jobs, each from a different campaign and all already `applying`. Apply to
 them side by side, one browser each.
 
+Check each entry against the goals first, as `job.apply.md` does. An excluded one gets its
+`skipped` result and no applier or browser; apply to the rest.
+
 1. Give entry _i_ (0-based) the browser server `playwright`, `playwright-2`, `playwright-3` in that
    order. Never two appliers on one server: a profile opens in exactly one browser.
 2. Delegate one `job-applier` run per entry **at the same time** (several delegations in one turn),

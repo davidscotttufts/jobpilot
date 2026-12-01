@@ -13,7 +13,8 @@ campaign <campaign-id>`) or the campaign page.
 ## Setup
 
 Follow `../_shared/setup.md`. Fetch the campaign: `jobpilot-api GET /api/campaigns/<campaign-id>`.
-Threshold = `config.minScore` (fallback `autoApply.minMatchScore`, else 60).
+Threshold = `config.minScore` (fallback `autoApply.minMatchScore`, else 60). Read the pilot goals:
+`instructionsGoals` from `jobpilot-api GET /api/pilot`.
 
 ## Step 1: Select Targets
 
@@ -57,6 +58,8 @@ jobpilot-api POST /api/campaigns/<campaign-id>/jobs/<key>/rescan --data @"$JOBPI
 
 - Below threshold after a fair read → POST `/rescan` with `decision:"skipped"`, the new
   score/reason, and `skipReason:"Below minimum match score (X < Y)"`.
+- A role the goals rule out ("Goal exclusions" in `../_shared/eligibility.md`) → POST `/rescan`
+  with `decision:"skipped"` and `skipReason:"Excluded by your goals (<what>)"`, whatever its score.
 - JD-stated citizenship/clearance or no-sponsorship language found on re-read → POST `/rescan` with
   `decision:"skipped"` and that eligibility reason.
 

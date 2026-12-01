@@ -16,6 +16,8 @@
   - Quote the JD's words verbatim in a sponsorship reason. It reads the brief you sent, so populate
     `descriptionExcerpt` and `requirements` or it finds nothing. Absent means the posting
     is **silent**, not that sponsorship is offered - see the never-skip list.
+- `Excluded by your goals (<what>)` - the role is one the pilot goals rule out. See "Goal
+  exclusions" below.
 - `CAPTCHA - apply manually via the apply skill` / `Payment required` - surface during apply, not
   scoring.
 - `Payment required (<board> Premium paywall)` for a board confirmed hard-paywalled with no free apply
@@ -32,6 +34,13 @@ Senior) or one asking fewer years than you have - over-qualification is full mar
 judge on skills fit; a JD that is **silent** on sponsorship when the profile requires it - proceed,
 and append a short risk note to `matchReason` (e.g. `sponsorship unstated in JD`) - the question
 usually surfaces on the application form, not the posting.
+
+**Goal exclusions.** The pilot goals (`GET /api/pilot` → `instructionsGoals`) can say which roles
+the user doesn't want sent ("DON'T SEND ME", "no data roles", any wording). Skip a posting when its
+title or core function falls in one of those, naming it in a few words: `Excluded by your goals
+(security role)`. This overrides the never-skip list above: a user who ruled out a level or a
+function has already decided. A title that pairs an excluded area with a wanted one ("Director,
+Engineering, Data, and AI") is not excluded. Never apply it to links the user pasted themselves.
 
 **Never skip silently** - every `skipped` write carries a non-empty `skipReason`. No valid reason →
 not a skip.
